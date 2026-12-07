@@ -46,5 +46,10 @@
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "xanosdk": {
+    "@xano/sdk": {
+      "engine": "v0.2.22-stage.6"
+    }
   }
 }
