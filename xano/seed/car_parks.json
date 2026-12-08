@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Riverside Multi-Storey", "address": "12 Quay Street", "zone_code": "RV1", "hourly_rate_cents": 250, "max_hours": 12, "spaces": 420 },
+  { "id": 2, "name": "Market Square", "address": "1 Market Square", "zone_code": "MK2", "hourly_rate_cents": 320, "max_hours": 3, "spaces": 60 },
+  { "id": 3, "name": "Station Long Stay", "address": "Platform Road", "zone_code": "ST3", "hourly_rate_cents": 150, "max_hours": 24, "spaces": 800 },
+  { "id": 4, "name": "Hospital Visitors", "address": "Infirmary Lane", "zone_code": "HV4", "hourly_rate_cents": 180, "max_hours": 8, "spaces": 250 },
+  { "id": 5, "name": "Seafront Promenade", "address": "Marine Parade", "zone_code": "SF5", "hourly_rate_cents": 400, "max_hours": 4, "spaces": 90 }
+]

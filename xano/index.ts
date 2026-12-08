@@ -1,68 +1,39 @@
 import { workspace } from "@xano/sdk";
+import { users, carParks, parkingSessions, payments } from "./tables.js";
+import { quotePrice, chargeCard, payForParking, extendParking, endParking, checkPlate } from "./functions.js";
+import {
+  parkingApi,
+  signup,
+  login,
+  me,
+  listCarParks,
+  quote,
+  startSession,
+  mySessions,
+  extendSession,
+  endSession,
+  checkPlateQuery,
+} from "./api.js";
+import { payExtendAndLeave, paymentProblems, attendantCheck, signUpAndSignIn } from "./tests.js";
 
 /**
- * The new-app-17 backend.
- *
- * A workspace is assembled by registering typed objects onto a workspace()
- * instance and default-exporting it. This starter is intentionally empty and
- * already compiles + deploys — add your first table and endpoint below.
- *
- * ── Add your first table + endpoint ─────────────────────────────────────────
- *
- *   import { workspace, table, apiGroup, query, f, input, s, ref, c, expect, resp } from "@xano/sdk";
- *
- *   const notes = table({
- *     name: "notes",
- *     // `id` (int PK) + `created_at` (epochms) are auto-injected.
- *     schema: {
- *       body: f.text({ required: true }),
- *     },
- *   });
- *
- *   const api = apiGroup({ name: "notes", canonical: "notes" }); // pin the slug
- *
- *   const createNote = query({
- *     name: "create_note",
- *     verb: "POST",
- *     apiGroup: api,
- *     input: { body: input.text({ required: true }) },
- *     // ...build the stack with the s.* statement helpers...
- *     // Assertions ride along with the object they cover; `npm run xano:test`
- *     // runs them against whatever you last deployed.
- *     tests: [
- *       {
- *         name: "creates a note",
- *         input: { body: c.text("hello") },
- *         expect: [expect.to_be_defined(resp())],
- *       },
- *     ],
- *   });
- *
- *   export default workspace("new-app-17")
- *     .registerTables([notes])
- *     .registerApiGroups([api])
- *     .registerQueries([createNote]);
- *
- * Discover the exact builders and options from the package's own types and its
- * shipped docs — read `node_modules/@xano/sdk/llms.txt` first (it ends with a
- * map of the `llms/*.md` topic files), then the .d.ts files.
- * See `xano/EXAMPLE.md` for the full walkthrough.
- *
- * ── Optional add-ons ─────────────────────────────────────────────────────────
- * Nothing below is installed. Reach for an add-on when you need it, not before.
- *
- * @xano-sdk/auth registers turnkey auth (user/login/signup) onto this same
- * workspace. Install it first (`npx @xano/sdk marketplace install @xano-sdk/auth`), then
- * `registerAuth(workspace("new-app-17"), { canonical: "authn" })` returns the
- * instance to chain your own .register*() calls onto:
- *
- *   registerAuth(workspace("new-app-17"), { canonical: "authn" })
- *     .registerTables([notes])
- *     .registerApiGroups([api])
- *     .registerQueries([createNote]);
- *
- * That is not the whole catalogue. `npx @xano/sdk marketplace list` prints every
- * published add-on and `npx @xano/sdk marketplace details <package>` prints what one
- * installs plus the registration to paste here — no login required.
+ * Pay & Park: drivers pick a car park, pay by card for a stay, add time or leave
+ * early; attendants check whether a number plate is paid for.
  */
-export default workspace("new-app-17");
+export default workspace("new-app-17")
+  .registerTables([users, carParks, parkingSessions, payments])
+  .registerFunctions([quotePrice, chargeCard, payForParking, extendParking, endParking, checkPlate])
+  .registerApiGroups([parkingApi])
+  .registerQueries([
+    signup,
+    login,
+    me,
+    listCarParks,
+    quote,
+    startSession,
+    mySessions,
+    extendSession,
+    endSession,
+    checkPlateQuery,
+  ])
+  .registerWorkflowTests([payExtendAndLeave, paymentProblems, attendantCheck, signUpAndSignIn]);

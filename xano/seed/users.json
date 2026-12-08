@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Alex Morgan", "email": "alex@example.com", "password": "parkdemo123", "role": "driver" },
+  { "id": 2, "name": "Priya Shah", "email": "priya@example.com", "password": "parkdemo123", "role": "driver" },
+  { "id": 3, "name": "Sam Warden", "email": "warden@example.com", "password": "parkdemo123", "role": "attendant" }
+]

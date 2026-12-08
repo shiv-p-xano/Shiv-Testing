@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "objects": {
+    "app:parking": {
+      "guid": "946f98503d126db476f9bf5dded01e3e",
+      "canonical": "parking",
+      "canonical_source": "code"
+    },
+    "dbo:car_parks": {
+      "guid": "f9ab22dab4aa659090b2c3f6edad822a"
+    },
+    "dbo:parking_sessions": {
+      "guid": "5237d55c2d389de8fdb7f9b47203f3e3"
+    },
+    "dbo:payments": {
+      "guid": "3f6126ddea140670b4f6ab1d2a412b74"
+    },
+    "dbo:users": {
+      "guid": "157d4a98d979cf04b9ccdb98dfc15229"
+    },
+    "function:charge_card": {
+      "guid": "15271731717ec4994be7eab5f07e363d"
+    },
+    "function:check_plate": {
+      "guid": "9f13168f6778263223d4a8c9ea594e24"
+    },
+    "function:end_parking": {
+      "guid": "7275e5c4d4ded56b2f7af8aeee36dcbc"
+    },
+    "function:extend_parking": {
+      "guid": "6bbc854de9eb1bc7640e00328e22f6c5"
+    },
+    "function:pay_for_parking": {
+      "guid": "f2b37f612cd6641e4bcf91cea901ef91"
+    },
+    "function:quote_price": {
+      "guid": "822371b70695eccd0a72200e876677fa"
+    },
+    "query:parking|GET|auth/me": {
+      "guid": "6e943ab49f22eb9f0043b79d93b73293"
+    },
+    "query:parking|GET|car_parks": {
+      "guid": "57e4c1df1c90876b8af521c15478811a"
+    },
+    "query:parking|GET|car_parks/{car_park_id}/quote": {
+      "guid": "60e55961c92f369ba0ec6ea83a813395"
+    },
+    "query:parking|GET|check/{plate}": {
+      "guid": "1f9079eba48f95ac399f8d4568d10138"
+    },
+    "query:parking|GET|sessions": {
+      "guid": "a368e3b4c110753c7be0fa3d2553d2c8"
+    },
+    "query:parking|POST|auth/login": {
+      "guid": "08e2146a5c0d8b968e66580785b27312"
+    },
+    "query:parking|POST|auth/signup": {
+      "guid": "a26f28202fe977b7b97ecb0156e5e66f"
+    },
+    "query:parking|POST|sessions": {
+      "guid": "578fbee8e8e14db7a1c33047cc5a3549"
+    },
+    "query:parking|POST|sessions/{session_id}/end": {
+      "guid": "a8d91682cd0222e950437495f653742f"
+    },
+    "query:parking|POST|sessions/{session_id}/extend": {
+      "guid": "b59c521a24d303a5463e3edd6f8c0328"
+    },
+    "workflow_test:a new driver signs up and signs back in": {
+      "guid": "81bae76155360ea7857012e226cdb32a"
+    },
+    "workflow_test:attendant sees a car as paid only while its ticket runs": {
+      "guid": "7437f42de3faaa350d8645106bd6d791"
+    },
+    "workflow_test:declined cards, bad plates and double parking are refused": {
+      "guid": "c8eaaef2a55902f5fcaf306f82fe3416"
+    },
+    "workflow_test:driver pays, adds time, hits the limit and leaves": {
+      "guid": "d1faa110b40e0c0720960f4f6cca1db2"
+    }
+  }
+}

@@ -2,7 +2,17 @@
 
 [![Built on Xano](https://img.shields.io/badge/built_on-Xano-0055FF)](https://xano.com)
 
-_Describe new-app-17 here: what it does and who it is for._
+**Pay & Park**: pay for parking from your phone, no ticket machine.
+
+- **Drivers** pick a car park, enter their number plate, choose how long to stay and pay by
+  card. Their ticket shows a live countdown, and they can add time (up to the car park's
+  maximum stay) or end it early when they leave. Past tickets are kept.
+- **Attendants** type in a plate to see whether that car is paid for right now, in any car
+  park or one in particular.
+
+Payments are simulated: any 16-digit card number is accepted, except
+`4000 0000 0000 0002`, which is always declined. Sample sign-ins (password `parkdemo123`):
+`alex@example.com` and `priya@example.com` (drivers), `warden@example.com` (attendant).
 
 The backend under [`xano/`](xano/) is TypeScript, authored with the
 [Xano SDK](https://github.com/xano-sdk/sdk) and running on [Xano](https://xano.com). It runs
